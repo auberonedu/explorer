@@ -32,6 +32,67 @@ public class ExplorerSearch {
         // Implement your method here!
         // Please also make more test cases
         // I STRONGLY RECOMMEND testing some helpers you might make too
-        return -1;
+        
+        int[] start = explorerLocation(island);
+        boolean[][] visited = new boolean[island.length][island[0].length];
+        return reachableAreaHelper(island, start, visited);
+    }
+
+    public static int reachableAreaHelper(int[][]island, int[] current, boolean[][] visited) {
+        int row = current[0];
+        int col = current[1];
+
+        //check if current is out of bounds
+        if (row < 0 || row >= island.length || 
+            col < 0 || col >= island[0].length) { return 0; }
+
+        //check if current is blocked by water or mountains
+        if (island[row][col] == 2 || island[row][col] == 3) { return 0; }
+
+        //check if current already visited here
+        if(visited[row][col]) { return 0; }
+
+        visited[row][col] = true;
+
+        int area = 1;
+
+        //traverse through possible directions here
+        List<int[]> moves = possibleMoves(island, current);
+        for(int[] move : moves) {
+            area += reachableAreaHelper(island, move, visited);
+        }
+        return area;
+     }
+
+     public static int[] explorerLocation(int[][] island) {
+        for (int r = 0; r < island.length; r++) {
+            for (int c = 0; c < island[0].length; c++) {
+                if (island[r][c] == 0) {
+                    return new int[]{r, c}; 
+                }
+            }
+        }
+        throw new IllegalArgumentException("No explorer present");
+    }
+
+    public static List<int[]> possibleMoves(int[][] island, int[]current)  {
+       int row = current[0];
+       int col = current[1];
+
+       List<int[]> moves = new ArrayList<>();
+
+       //UP
+       moves.add(new int[]{row - 1, col});
+
+       //DOWN
+       moves.add(new int[]{row + 1, col});
+
+       //LEFT
+       moves.add(new int[]{row, col - 1});
+
+       //RIGHT
+       moves.add(new int[]{row, col + 1});
+
+       return moves;
     }
 }
