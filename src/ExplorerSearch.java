@@ -28,10 +28,13 @@ public class ExplorerSearch {
      * @param island the locations on the island
      * @return the number of spaces the explorer can reach
      */
-    public static int reachableArea(int[][] island) {
-        // Implement your method here!
-        // Please also make more test cases
-        // I STRONGLY RECOMMEND testing some helpers you might make too
-        return -1;
+    
+    
+     public static int reachableArea(int[][] island) {
+        int[] start = explorerLocation(island);
+        boolean[][] visited = new boolean[island.length][island[0].length];
+        return reachableArea(island, start, visited);
     }
+
+    
 }
