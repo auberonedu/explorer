@@ -47,6 +47,8 @@ public class ExplorerSearch {
     if (island[r][c] == 2 || island[r][c] == 3|| visited[r][c]){
         return 0;
     }
+
+    visited[r][c] = true;
     }
 
    
