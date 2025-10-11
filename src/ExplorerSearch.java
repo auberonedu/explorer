@@ -35,6 +35,19 @@ public class ExplorerSearch {
         boolean[][] visited = new boolean[island.length][island[0].length];
         return reachableArea(island, start, visited);
     }
-
     
+    private static int reachableArea(int[][] island, int[] pos, boolean[][] visited) {
+        int r = pos[0];
+        int c = pos[1];
+
+         if(r < 0 || r >= island.length || c < 0 || c >= island[0].length){
+        return 0;
+    }
+
+    if (island[r][c] == 2 || island[r][c] == 3|| visited[r][c]){
+        return 0;
+    }
+    }
+
+   
 }
