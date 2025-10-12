@@ -49,7 +49,16 @@ public class ExplorerSearch {
     }
 
     visited[r][c] = true;
+
+    int count = 1;
     }
 
-   
+    int[][] moves = {
+        {-1, 0}, //Up
+        {1, 0}, //Down
+        {0, 1}, //Right
+        {0, -1} //Left
+    };
+
+    
 }
