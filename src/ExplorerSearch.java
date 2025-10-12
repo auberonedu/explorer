@@ -51,8 +51,7 @@ public class ExplorerSearch {
     visited[r][c] = true;
 
     int count = 1;
-    }
-
+ 
     int[][] moves = {
         {-1, 0}, //Up
         {1, 0}, //Down
@@ -60,5 +59,22 @@ public class ExplorerSearch {
         {0, -1} //Left
     };
 
-    
+    for (int[] move : moves) {
+        int newRow = r + move[0];
+        int newCol = c + move[1];
+        count += reachableArea(island, new int[]{newRow, newCol}, visited);
+    }
+    return count;
+}
+
+private static int[] explorerLocation(int[][] island) {
+    for (int r = 0; r < island.length; r++) {
+        for (int c = 0; c < island[0].length; c++) {
+            if (island[r][c] == 0) {
+                return new int[]{r, c};
+            }
+        }
+    }
+    return new int[]{-1, -1};
+    }
 }
