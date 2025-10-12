@@ -27,4 +27,29 @@ public class ExplorerSearchTest {
         int actual = ExplorerSearch.reachableArea(island);
         assertEquals(0, actual);
     }
+
+    @Test
+    public void testReachableArea_halfArea() {
+        int[][] island = {
+            {2,3,2,2,3,3},
+            {3,2,3,3,2,2},
+            {2,2,2,1,1,1},
+            {1,1,1,1,0,1},
+            {1,1,1,1,1,1},
+        };
+        int actual = ExplorerSearch.reachableArea(island);
+        assertEquals(15, actual);
+    }
+
+    @Test
+    public void testReachableArea_startTrappedByMountains() {
+    int[][] island = {
+        {3, 3, 3},
+        {3, 0, 3},
+        {3, 3, 3}
+    };
+    int actual = ExplorerSearch.reachableArea(island);
+    assertEquals(1, actual); 
+}
+
 }
